@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Helpdesk | Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="headset"></i>
+            </div>
+
+            <div>
+                <h2>Helpdesk<span>.</span></h2>
+                <small>IT SUPPORT SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="nav-label">MENU UTAMA</div>
+
+        <nav class="navigation">
+
+            <a href="#" class="nav-link active">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#tickets" class="nav-link">
+                <i data-lucide="ticket"></i>
+                <span>Manajemen Tiket</span>
+            </a>
+
+            <a href="#ai-assistant" class="nav-link">
+                <i data-lucide="bot"></i>
+                <span>AI Assistant</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>System Online</strong>
+                    <small>All systems operational</small>
+                </div>
+            </div>
+
+            <div class="admin-profile">
+                <div class="avatar">AD</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>IT Support Team</small>
+                </div>
+
+                <i data-lucide="chevron-down"></i>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">
+                    Workspace / <strong>Dashboard</strong>
+                </div>
+
+                <h1>Dashboard Overview</h1>
+
+                <p>
+                    Selamat datang kembali! Berikut ringkasan aktivitas IT Helpdesk.
+                </p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="date-display">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="currentDate">Memuat tanggal...</span>
+                </div>
+
+                <button class="refresh-btn" id="refreshBtn" title="Refresh data">
+                    <i data-lucide="refresh-cw"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Tickets</span>
+
+                    <div class="stat-icon blue">
+                        <i data-lucide="ticket"></i>
+                    </div>
+                </div>
+
+                <h2 id="totalTickets">0</h2>
+                <small>Seluruh laporan masuk</small>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Open Tickets</span>
+
+                    <div class="stat-icon orange">
+                        <i data-lucide="clock-3"></i>
+                    </div>
+                </div>
+
+                <h2 id="openTickets">0</h2>
+                <small>Menunggu penanganan</small>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>In Progress</span>
+
+                    <div class="stat-icon purple">
+                        <i data-lucide="loader-circle"></i>
+                    </div>
+                </div>
+
+                <h2 id="progressTickets">0</h2>
+                <small>Sedang dikerjakan</small>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Resolved</span>
+
+                    <div class="stat-icon green">
+                        <i data-lucide="check-circle-2"></i>
+                    </div>
+                </div>
+
+                <h2 id="resolvedTickets">0</h2>
+                <small>Berhasil diselesaikan</small>
+            </div>
+
+        </section>
+
+
+        <!-- CHART AND SUMMARY -->
+        <section class="overview-grid">
+
+            <div class="panel chart-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Ticket Overview</h3>
+                        <p>Distribusi tiket berdasarkan status</p>
+                    </div>
+
+                    <span class="live-label">
+                        <span class="status-dot"></span>
+                        Live Data
+                    </span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="ticketChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="panel summary-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Ticket Summary</h3>
+                        <p>Ringkasan laporan saat ini</p>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="summary-label">
+                        <span class="summary-dot orange-bg"></span>
+                        <span>Open</span>
+                    </div>
+
+                    <strong id="summaryOpen">0</strong>
+                </div>
+
+
+                <div class="summary-item">
+                    <div class="summary-label">
+                        <span class="summary-dot purple-bg"></span>
+                        <span>In Progress</span>
+                    </div>
+
+                    <strong id="summaryProgress">0</strong>
+                </div>
+
+
+                <div class="summary-item">
+                    <div class="summary-label">
+                        <span class="summary-dot green-bg"></span>
+                        <span>Resolved</span>
+                    </div>
+
+                    <strong id="summaryResolved">0</strong>
+                </div>
+
+
+                <div class="summary-footer">
+                    <span>Completion Rate</span>
+                    <strong id="completionRate">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="completionBar"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI ASSISTANT -->
+        <section class="panel ai-assistant-panel" id="ai-assistant">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>
+                        <i data-lucide="bot"></i>
+                        AI Helpdesk Assistant
+                    </h3>
+
+                    <p>
+                        Tanyakan masalah IT dan dapatkan solusi berdasarkan Knowledge Base.
+                    </p>
+                </div>
+
+                <span class="live-label">
+                    <span class="status-dot"></span>
+                    AI Ready
+                </span>
+
+            </div>
+
+
+            <div class="ai-chat-container">
+
+                <div class="ai-chat-messages" id="chatMessages">
+
+                    <div class="chat-message bot-message">
+
+                        <div class="chat-avatar">
+                            <i data-lucide="bot"></i>
+                        </div>
+
+                        <div class="chat-bubble">
+
+                            <strong>AI Helpdesk</strong>
+
+                            <p>
+                                Halo! Saya AI Helpdesk Assistant.
+                                Silakan ceritakan masalah IT yang sedang kamu alami.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <form class="ai-chat-form" id="chatForm">
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Contoh: Bagaimana mengatasi printer offline?"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="chatSendBtn">
+                        <i data-lucide="send"></i>
+                        Kirim
+                    </button>
+
+                </form>
+
+
+                <small class="ai-chat-note">
+                    AI Assistant menggunakan informasi dari Knowledge Base.
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- TICKET MANAGEMENT -->
+        <section class="panel tickets-panel" id="tickets">
+
+            <div class="panel-heading tickets-heading">
+
+                <div>
+                    <h3>Recent Tickets</h3>
+                    <p>Kelola dan pantau laporan IT Support</p>
+                </div>
+
+                <button class="outline-btn" id="viewAllBtn">
+                    View All
+                    <i data-lucide="arrow-right"></i>
+                </button>
+
+            </div>
+
+
+            <div class="table-toolbar">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Cari pelapor, kategori, atau ID..."
+                    >
+                </div>
+
+
+                <select id="statusFilter">
+                    <option value="all">Semua Status</option>
+                    <option value="open">Open</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>TICKET ID</th>
+                            <th>REQUESTER</th>
+                            <th>CATEGORY</th>
+                            <th>LOCATION</th>
+                            <th>STATUS</th>
+                            <th>DATE</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ticketTableBody">
+
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                Data tiket akan dimuat...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="table-footer">
+                <span id="ticketCount">Menampilkan 0 tiket</span>
+                <span>Powered by RAG Server IT Helpdesk</span>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+
+            <span>© 2026 RAG Server IT Helpdesk</span>
+
+            <span>
+                AI-Powered IT Support Management System
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT LIBRARIES -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- APPLICATION JAVASCRIPT -->
+<script src="script.js"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>
